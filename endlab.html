@@ -1,0 +1,71 @@
+# ---------- PROJECT SETUP ----------
+git init demo-project
+cd demo-project
+
+# Create initial HTML file
+cat > index.html <<EOF
+<html>
+<body>
+<h1>Hello World</h1>
+<p>This is main branch.</p>
+</body>
+</html>
+EOF
+
+git add .
+git commit -m "Initial commit"
+
+# ---------- FEATURE BRANCH ----------
+git checkout -b feature
+
+# Change HTML in feature branch
+cat > index.html <<EOF
+<html>
+<body>
+<h1>Hello World</h1>
+<p>This is feature branch.</p>
+</body>
+</html>
+EOF
+
+git add .
+git commit -m "Feature branch change"
+
+# ---------- MAIN BRANCH CHANGE ----------
+git checkout main
+
+# Change same line in main branch
+cat > index.html <<EOF
+<html>
+<body>
+<h1>Hello World</h1>
+<p>This is updated main branch.</p>
+</body>
+</html>
+EOF
+
+git add .
+git commit -m "Main branch change"
+
+# ---------- MERGE (CAUSES CONFLICT) ----------
+git merge feature
+
+# ---------- CONFLICT CODE LOOKS LIKE THIS ----------
+# <<<<<<< HEAD
+# This is updated main branch.
+# =======
+# This is feature branch.
+# >>>>>>> feature
+
+# ---------- RESOLVE CONFLICT ----------
+cat > index.html <<EOF
+<html>
+<body>
+<h1>Hello World</h1>
+<p>This is main + feature branch combined.</p>
+</body>
+</html>
+EOF
+
+git add .
+git commit -m "Conflict resolved"
